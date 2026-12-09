@@ -4,6 +4,7 @@ import ItemList from '../lists/ItemList'
 import { errorMessage } from '../lib/errors'
 import { supabase } from '../lib/supabase'
 import { listTypeLabel, type List } from '../lib/types'
+import { useRealtime } from '../lib/useRealtime'
 
 // En enskild vanlig lista med sina saker.
 export default function ListPage() {
@@ -16,14 +17,19 @@ export default function ListPage() {
   const [newName, setNewName] = useState('')
   const [error, setError] = useState<string | null>(null)
 
-  useEffect(() => {
+  function load() {
     supabase
       .from('lists')
       .select('*')
       .eq('id', listId!)
       .maybeSingle()
       .then(({ data }) => setList(data as List | null))
-  }, [listId])
+  }
+
+  useEffect(load, [listId])
+
+  // Byter någon namn på listan eller tar bort den syns det direkt.
+  useRealtime('lists', `id=eq.${listId}`, load)
 
   function startEditing() {
     setNewName(list!.name)

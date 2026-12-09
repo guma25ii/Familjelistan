@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Outlet } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
 import { supabase } from '../lib/supabase'
+import { useRealtime } from '../lib/useRealtime'
 import type { Household, HouseholdMember } from '../lib/types'
 import { HouseholdContext } from './HouseholdContext'
 import SetupHouseholdPage from './SetupHouseholdPage'
@@ -52,6 +53,9 @@ export default function HouseholdGate() {
   const reload = useCallback(async () => {
     apply(await fetchMembership())
   }, [fetchMembership, apply])
+
+  // Blir man godkänd (eller nekad) uppdateras sidan av sig själv.
+  useRealtime('household_members', `user_id=eq.${userId}`, reload)
 
   if (loading) return <p className="center-page placeholder">Laddar...</p>
   if (failed) return <p className="center-page">Kunde inte hämta ditt hushåll. Ladda om sidan.</p>

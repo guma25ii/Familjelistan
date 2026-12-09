@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { errorMessage } from '../lib/errors'
 import { supabase } from '../lib/supabase'
 import type { Item, List } from '../lib/types'
+import { useRealtime } from '../lib/useRealtime'
 
 // Sakerna i en lista. Används både för vanliga listor och för projektens listor,
 // därför får komponenten hela listan som prop i stället för att hämta den själv.
@@ -29,6 +30,9 @@ export default function ItemList({ list }: { list: List }) {
   useEffect(() => {
     fetchItems().then(apply)
   }, [fetchItems, apply])
+
+  // Någon annan lägger till eller bockar av: läs om listan.
+  useRealtime('items', `list_id=eq.${list.id}`, reload)
 
   async function addItem(e: FormEvent) {
     e.preventDefault()
