@@ -319,3 +319,107 @@ button.header-link {
   min-height: 40px;
   padding: 0 16px;
 }
+
+/* Listor */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.section .panel {
+  margin-bottom: 16px;
+}
+
+.type-picker {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.type-option {
+  min-height: 56px;
+  border: 3px solid transparent;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.type-shopping {
+  background: var(--color-shopping-light);
+  color: var(--color-shopping);
+}
+
+.type-todo {
+  background: var(--color-todo-light);
+  color: var(--color-todo);
+}
+
+.type-shopping.selected {
+  border-color: var(--color-shopping);
+}
+
+.type-todo.selected {
+  border-color: var(--color-todo);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size);
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.list-type-tag {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tag-shopping {
+  color: var(--color-shopping);
+}
+
+.tag-todo {
+  color: var(--color-todo);
+}
+
+.list-title {
+  margin: 4px 0 16px;
+}
+
+.rename-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 16px;
+}
+
+.rename-form input {
+  flex: 1 1 100%; /* egen rad, knapparna hamnar under */
+  outline: none;
+  min-height: var(--tap-size);
+  padding: 0 12px;
+  border: 2px solid var(--color-primary);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.list-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.link-button.danger {
+  color: #b42318;
+}
