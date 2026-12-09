@@ -1,6 +1,5 @@
 import { Link, Outlet } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
-import { supabase } from '../lib/supabase'
 
 // Gemensam ram för alla inloggade sidor: sidhuvud överst,
 // och <Outlet /> visar den sida som matchar URL:en.
@@ -18,10 +17,9 @@ export default function Layout() {
           <Link to="/arkiv" className="header-link">
             Arkiv
           </Link>
-          {/* Efter utloggning skickar RequireAuth oss till inloggningen. */}
-          <button type="button" className="header-link" onClick={() => supabase.auth.signOut()}>
-            Logga ut
-          </button>
+          <Link to="/hushall" className="header-link">
+            Hushåll
+          </Link>
         </nav>
       </header>
 
