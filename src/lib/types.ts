@@ -26,6 +26,7 @@ export type List = {
   household_id: string
   project_id: string | null // null = vanlig lista, annars en lista i ett projekt
   owner_id: string | null // null = delad med hushållet, annars privat för den personen
+  icon: string | null // null = standardikonen för typen
   name: string
   type: ListType
   created_at: string
@@ -40,6 +41,11 @@ export const listTypeLabel: Record<ListType, string> = {
 export const listTypeIcon: Record<ListType, string> = {
   shopping: '🛒',
   todo: '✅',
+}
+
+// Listans egen ikon om den har en, annars typens standardikon.
+export function listIcon(list: Pick<List, 'icon' | 'type'>): string {
+  return list.icon ?? listTypeIcon[list.type]
 }
 
 export type Item = {

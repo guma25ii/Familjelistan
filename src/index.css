@@ -129,6 +129,7 @@ h2 {
 
 .card {
   position: relative;
+  min-width: 0; /* låt kortet krympa i rutnätet även om innehållet är brett */
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -174,6 +175,8 @@ h2 {
 .card-title {
   font-size: 1.25rem;
   font-weight: 700;
+  /* Långa ord utan mellanslag får brytas i stället för att sticka ut ur kortet */
+  overflow-wrap: anywhere;
 }
 
 .card-shopping {
@@ -456,6 +459,7 @@ button.header-link {
 
 .list-title {
   margin: 4px 0 16px;
+  overflow-wrap: anywhere;
 }
 
 .rename-form {
@@ -901,4 +905,72 @@ button.header-link {
 .app-main {
   position: relative;
   z-index: 1;
+}
+
+/* Ikonväljare */
+.icon-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  gap: 6px;
+  width: 100%;
+}
+
+.icon-option {
+  min-height: var(--tap-size);
+  border: 3px solid transparent;
+  border-radius: 12px;
+  background: #f3f1ec;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.icon-option.selected {
+  border-color: var(--color-primary);
+  background: var(--color-surface);
+}
+/* Privata listor */
+.private-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #f3f1ec;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.private-toggle input {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  accent-color: var(--color-primary);
+}
+
+.private-toggle small {
+  display: block;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.private-badge {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.message-private {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 16px;
+  background: #f3f1ec;
+  color: var(--color-text);
 }
