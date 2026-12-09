@@ -1,10 +1,10 @@
 import { supabase } from '../lib/supabase'
 import type { ListType, ProjectWithCounts } from '../lib/types'
 
-// Hämtar projekt med sina listor och sakernas is_done i ett enda anrop.
+// Hämtar projekt med sina listor och sakernas status i ett enda anrop.
 // Supabase följer främmande nycklar: projects -> lists -> items.
 export function fetchProjects(completed: boolean) {
-  const query = supabase.from('projects').select('*, lists(type, items(is_done))')
+  const query = supabase.from('projects').select('*, lists(type, items(is_done, created_at, created_by))')
 
   return completed
     ? query.not('completed_at', 'is', null).order('completed_at', { ascending: false })

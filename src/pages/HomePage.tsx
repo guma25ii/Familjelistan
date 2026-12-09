@@ -7,12 +7,16 @@ import ProjectCard from '../projects/ProjectCard'
 import { fetchProjects } from '../projects/projectQueries'
 import { errorMessage } from '../lib/errors'
 import { supabase } from '../lib/supabase'
-import { listIcon, listTypeLabel, type List, type ProjectWithCounts } from '../lib/types'
+import { listIcon, listTypeLabel, type ItemSummary, type List, type ProjectWithCounts } from '../lib/types'
 import { useHousehold } from '../household/HouseholdContext'
 import { useRealtime } from '../lib/useRealtime'
+import { hasNews } from '../lib/seen'
+import { useAuth } from '../auth/AuthContext'
+import NewBadge from '../components/NewBadge'
 
-// En lista med sakernas status, för att kunna räkna t.ex. "12/14".
-type ListWithItems = List & { items: { is_done: boolean }[] }
+// En lista med sakernas status, för att kunna räkna t.ex. "12/14"
+// och se om någon annan har lagt till något nytt.
+type ListWithItems = List & { items: ItemSummary[] }
 
 // Startsidan: vanliga listor och projekt som två sektioner med kort.
 export default function HomePage() {
@@ -23,15 +27,16 @@ export default function HomePage() {
   const [showProjectForm, setShowProjectForm] = useState(false)
 
   const { household } = useHousehold()
+  const myId = useAuth().session!.user.id
 
   // Hämtar listor och projekt. Körs vid start och vid varje ändring i realtid.
   function load() {
     // Bara vanliga listor, alltså de som inte hör till ett projekt.
     // RLS ser till att vi bara får vårt eget hushålls listor.
-    // items(is_done) följer med så att korten kan visa t.ex. "12/14".
+    // Sakerna följer med så att korten kan visa t.ex. "12/14" och "Nytt".
     supabase
       .from('lists')
-      .select('*, items(is_done)')
+      .select('*, items(is_done, created_at, created_by)')
       .is('project_id', null)
       .order('created_at')
       .then(({ data, error }) => {
@@ -83,6 +88,7 @@ export default function HomePage() {
               <span className="card-label">
                 {listTypeLabel[list.type]}
                 {list.owner_id && <span className="private-badge">🔒 Privat</span>}
+                {hasNews(list.id, [list, ...list.items], myId) && <NewBadge />}
               </span>
               <span className="card-title">{list.name}</span>
               <Progress done={list.items.filter((i) => i.is_done).length} total={list.items.length} />
@@ -112,7 +118,7 @@ export default function HomePage() {
 
         <div className="card-grid">
           {projects?.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+            <ProjectCard key={project.id} project={project} myId={myId} />
           ))}
         </div>
       </section>
