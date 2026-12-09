@@ -6,6 +6,9 @@ Byggd med React, TypeScript och Vite. Backend (inloggning, databas och realtid) 
 
 ## Kom igång
 
+1. Kopiera `.env.example` till `.env` och fyll i Project URL och Publishable key från ditt Supabase-projekt.
+2. Kör:
+
 ```bash
 npm install
 npm run dev

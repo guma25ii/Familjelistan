@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router'
+import RequireAuth from './auth/RequireAuth'
 import Layout from './components/Layout'
 import ArchivePage from './pages/ArchivePage'
 import HomePage from './pages/HomePage'
@@ -8,17 +9,20 @@ import NotFoundPage from './pages/NotFoundPage'
 import ProjectPage from './pages/ProjectPage'
 
 // Alla sidor i appen samlade på ett ställe.
-// Sidorna inuti <Layout> får gemensam sidhuvud-rad.
+// Sidorna inuti <RequireAuth> kräver inloggning,
+// och sidorna inuti <Layout> får gemensamt sidhuvud.
 export default function App() {
   return (
     <Routes>
       <Route path="/logga-in" element={<LoginPage />} />
 
-      <Route element={<Layout />}>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/lista/:listId" element={<ListPage />} />
-        <Route path="/projekt/:projectId" element={<ProjectPage />} />
-        <Route path="/arkiv" element={<ArchivePage />} />
+      <Route element={<RequireAuth />}>
+        <Route element={<Layout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/lista/:listId" element={<ListPage />} />
+          <Route path="/projekt/:projectId" element={<ProjectPage />} />
+          <Route path="/arkiv" element={<ArchivePage />} />
+        </Route>
       </Route>
 
       <Route path="*" element={<NotFoundPage />} />

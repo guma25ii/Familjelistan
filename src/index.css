@@ -165,3 +165,83 @@ h2 {
 .placeholder {
   color: var(--color-text-muted);
 }
+
+/* Inloggning och formulär */
+.form {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 600;
+}
+
+.field input {
+  min-height: var(--tap-size);
+  padding: 0 12px;
+  border: 2px solid #d6d9e0;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 400;
+  background: var(--color-surface);
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+button.button {
+  border: none;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button.button:disabled {
+  opacity: 0.6;
+}
+
+.link-button,
+button.header-link {
+  min-height: var(--tap-size);
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.header-nav {
+  display: flex;
+  gap: 4px;
+}
+
+.greeting {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.message {
+  margin: 0;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.message-error {
+  background: #ffe3e3;
+  color: #a51d1d;
+}
+
+.message-info {
+  background: #e3efff;
+  color: #1d4ba5;
+}
