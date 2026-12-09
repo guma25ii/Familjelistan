@@ -1,0 +1,16 @@
+# Inställningar för Netlify. Netlify läser filen automatiskt vid varje deploy.
+
+[build]
+  command = "npm run build"  # bygger appen
+  publish = "dist"           # mappen som Vite bygger till
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Appen har bara en riktig HTML-sida (index.html) och React Router sköter
+# resten i webbläsaren. Utan den här regeln ger t.ex. /lista/123 felet
+# "Page not found" om man laddar om sidan.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
