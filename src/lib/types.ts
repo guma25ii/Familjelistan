@@ -30,6 +30,7 @@ export type List = {
   name: string
   type: ListType
   created_at: string
+  created_by: string | null // vem som skapade listan (null för gamla listor)
 }
 
 // Svenska etiketter för listtyperna, samlade på ett ställe.
@@ -55,6 +56,7 @@ export type Item = {
   text: string
   is_done: boolean
   created_at: string
+  created_by: string | null
 }
 
 export type Project = {
@@ -63,10 +65,14 @@ export type Project = {
   name: string
   completed_at: string | null // null = aktivt, annars när det blev klart
   created_at: string
+  created_by: string | null
 }
+
+// Det som behövs för att räkna "12/14" och avgöra om något är nytt.
+export type ItemSummary = Pick<Item, 'is_done' | 'created_at' | 'created_by'>
 
 // Ett projekt hämtat tillsammans med sina listor och sakernas status,
 // så att vi kan räkna hur mycket som är kvar.
 export type ProjectWithCounts = Project & {
-  lists: { type: ListType; items: { is_done: boolean }[] }[]
+  lists: { type: ListType; items: ItemSummary[] }[]
 }

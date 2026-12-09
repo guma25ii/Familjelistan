@@ -4,6 +4,7 @@ import { errorMessage } from '../lib/errors'
 import { supabase } from '../lib/supabase'
 import { listTypeLabel, type List, type Project } from '../lib/types'
 import { useRealtime } from '../lib/useRealtime'
+import { useMarkSeen } from '../lib/seen'
 import ItemList from '../lists/ItemList'
 import Celebration from '../projects/Celebration'
 
@@ -32,6 +33,9 @@ export default function ProjectPage() {
   }
 
   useEffect(load, [projectId])
+
+  // Tar bort "Nytt"-pricken för projektet på startsidan.
+  useMarkSeen(projectId)
 
   // Namnbyte, klart/återställt eller borttaget av någon annan.
   useRealtime('projects', `id=eq.${projectId}`, load)

@@ -6,6 +6,7 @@ import { supabase } from '../lib/supabase'
 import IconPicker from '../lists/IconPicker'
 import { listIcon, listTypeLabel, type List } from '../lib/types'
 import { useRealtime } from '../lib/useRealtime'
+import { useMarkSeen } from '../lib/seen'
 
 // En enskild vanlig lista med sina saker.
 export default function ListPage() {
@@ -29,6 +30,9 @@ export default function ListPage() {
   }
 
   useEffect(load, [listId])
+
+  // Tar bort "Nytt"-pricken för listan på startsidan.
+  useMarkSeen(listId)
 
   // Byter någon namn på listan eller tar bort den syns det direkt.
   useRealtime('lists', `id=eq.${listId}`, load)

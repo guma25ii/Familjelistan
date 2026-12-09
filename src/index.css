@@ -977,6 +977,34 @@ button.header-link {
   text-transform: none;
 }
 
+.new-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: #fff;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.new-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  animation: new-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes new-pulse {
+  50% {
+    opacity: 0.3;
+    scale: 0.7;
+  }
+}
+
 .message-private {
   display: flex;
   flex-wrap: wrap;
