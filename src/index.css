@@ -423,3 +423,145 @@ button.header-link {
 .link-button.danger {
   color: #b42318;
 }
+
+/* Saker i listor */
+.add-item {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.add-item input {
+  flex: 1;
+  min-width: 0;
+  min-height: 56px;
+  padding: 0 16px;
+  border: 2px solid #d6d9e0;
+  border-radius: var(--radius);
+  font: inherit;
+  background: var(--color-surface);
+}
+
+.add-item input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.add-button {
+  width: 56px;
+  min-height: 56px;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #fff;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Listans färg som en variabel, så att resten av stilarna kan återanvända den */
+.item-list-shopping {
+  --accent: var(--color-shopping);
+  --accent-light: var(--color-shopping-light);
+}
+
+.item-list-todo {
+  --accent: var(--color-todo);
+  --accent-light: var(--color-todo-light);
+}
+
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  border-radius: 12px;
+  background: var(--color-surface);
+  transition: opacity 0.2s ease;
+}
+
+.item-toggle {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: none;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+
+.checkbox {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 800;
+}
+
+.item-text {
+  overflow-wrap: anywhere;
+}
+
+/* Avbockad: överstruken, nedtonad, och bocken "poppar" in */
+.item.done {
+  opacity: 0.55;
+}
+
+.item.done .item-text {
+  text-decoration: line-through;
+}
+
+.item.done .checkbox {
+  background: var(--accent);
+  animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.item-delete {
+  width: var(--tap-size);
+  min-height: var(--tap-size);
+  border: none;
+  background: none;
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.button-secondary {
+  background: var(--accent-light, #e3efff);
+  color: var(--accent, var(--color-primary));
+}
+
+.clear-done {
+  width: 100%;
+  margin-top: 16px;
+}
+
+/* Den som föredrar mindre rörelse slipper animationer */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

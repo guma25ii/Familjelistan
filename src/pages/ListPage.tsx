@@ -1,10 +1,11 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
+import ItemList from '../lists/ItemList'
 import { errorMessage } from '../lib/errors'
 import { supabase } from '../lib/supabase'
 import { listTypeLabel, type List } from '../lib/types'
 
-// En enskild vanlig lista. Sakerna i listan kommer i nästa steg.
+// En enskild vanlig lista med sina saker.
 export default function ListPage() {
   const { listId } = useParams()
   const navigate = useNavigate()
@@ -100,7 +101,7 @@ export default function ListPage() {
 
       {error && <p className="message message-error">{error}</p>}
 
-      <p className="placeholder">Här kommer sakerna i listan (steg 6).</p>
+      <ItemList list={list} />
 
       {!editing && (
         <div className="list-actions">
