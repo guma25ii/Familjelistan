@@ -1,18 +1,22 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import NewListForm from '../lists/NewListForm'
+import Progress from '../lists/Progress'
 import NewProjectForm from '../projects/NewProjectForm'
 import ProjectCard from '../projects/ProjectCard'
 import { fetchProjects } from '../projects/projectQueries'
 import { errorMessage } from '../lib/errors'
 import { supabase } from '../lib/supabase'
-import { listTypeLabel, type List, type ProjectWithCounts } from '../lib/types'
+import { listIcon, listTypeLabel, type List, type ProjectWithCounts } from '../lib/types'
 import { useHousehold } from '../household/HouseholdContext'
 import { useRealtime } from '../lib/useRealtime'
 
+// En lista med sakernas status, för att kunna räkna t.ex. "12/14".
+type ListWithItems = List & { items: { is_done: boolean }[] }
+
 // Startsidan: vanliga listor och projekt som två sektioner med kort.
 export default function HomePage() {
-  const [lists, setLists] = useState<List[] | null>(null) // null = laddar
+  const [lists, setLists] = useState<ListWithItems[] | null>(null) // null = laddar
   const [error, setError] = useState<string | null>(null)
   const [showForm, setShowForm] = useState(false)
   const [projects, setProjects] = useState<ProjectWithCounts[] | null>(null)
@@ -24,14 +28,15 @@ export default function HomePage() {
   function load() {
     // Bara vanliga listor, alltså de som inte hör till ett projekt.
     // RLS ser till att vi bara får vårt eget hushålls listor.
+    // items(is_done) följer med så att korten kan visa t.ex. "12/14".
     supabase
       .from('lists')
-      .select('*')
+      .select('*, items(is_done)')
       .is('project_id', null)
       .order('created_at')
       .then(({ data, error }) => {
         if (error) setError(errorMessage(error))
-        else setLists(data as List[])
+        else setLists(data as ListWithItems[])
       })
 
     // Aktiva projekt (inte arkiverade), med sina listor för att räkna saker.
@@ -54,7 +59,7 @@ export default function HomePage() {
     <>
       <section className="section">
         <div className="section-header">
-          <h2>Listor</h2>
+          <h2>📋 Listor</h2>
           {!showForm && (
             <button type="button" className="button button-small" onClick={() => setShowForm(true)}>
               + Ny lista
@@ -72,8 +77,15 @@ export default function HomePage() {
         <div className="card-grid">
           {lists?.map((list) => (
             <Link key={list.id} to={`/lista/${list.id}`} className={`card card-${list.type}`}>
-              <span className="card-label">{listTypeLabel[list.type]}</span>
+              <span className="card-icon" aria-hidden="true">
+                {listIcon(list)}
+              </span>
+              <span className="card-label">
+                {listTypeLabel[list.type]}
+                {list.owner_id && <span className="private-badge">🔒 Privat</span>}
+              </span>
               <span className="card-title">{list.name}</span>
+              <Progress done={list.items.filter((i) => i.is_done).length} total={list.items.length} />
             </Link>
           ))}
         </div>
@@ -81,7 +93,7 @@ export default function HomePage() {
 
       <section className="section">
         <div className="section-header">
-          <h2>Projekt</h2>
+          <h2>🔨 Projekt</h2>
           {!showProjectForm && (
             <button
               type="button"

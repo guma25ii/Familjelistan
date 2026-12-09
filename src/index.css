@@ -1,6 +1,7 @@
 /*
   Färger och mått samlade som CSS-variabler, så att vi kan
-  ändra utseendet på ett ställe. Putsas vidare i steg 9.
+  ändra utseendet på ett ställe. Jultemat längst ner byter
+  bara några av variablerna.
 */
 :root {
   /* Inköpslistor: grön */
@@ -20,15 +21,21 @@
   --color-bg: #fffaf3;
   --color-surface: #ffffff;
   --color-primary: #2f5bea;
+  --color-on-bg: var(--color-text); /* text som ligger direkt på bakgrunden */
+  --color-sheet: rgb(255 253 249 / 0.94); /* "pappret" som innehållet ligger på */
 
-  --radius: 16px;
+  --radius: 20px;
+  --shadow: 0 2px 0 rgb(0 0 0 / 0.06), 0 6px 16px rgb(0 0 0 / 0.06);
   --tap-size: 48px; /* minsta höjd för knappar, lätt att träffa med tummen */
 
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Nunito Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   font-size: 18px;
   line-height: 1.5;
   color: var(--color-text);
-  background: var(--color-bg);
+  background-color: var(--color-bg);
+  /* Diskret prickmönster i bakgrunden */
+  background-image: radial-gradient(rgb(0 0 0 / 0.05) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
 }
 
 * {
@@ -42,13 +49,14 @@ body {
 h1,
 h2 {
   line-height: 1.2;
+  font-weight: 900;
 }
 
 /* Layout */
 .app {
-  max-width: 900px;
+  max-width: 1000px;
   margin: 0 auto;
-  padding: 0 16px 32px;
+  padding: 0 16px 96px; /* plats nertill för årstidspyntet */
 }
 
 .app-header {
@@ -59,10 +67,47 @@ h2 {
 }
 
 .app-title {
+  color: var(--color-on-bg) !important;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.app-logo {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+  font-size: 1.5rem;
+  transform: rotate(-6deg);
+}
+
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--tap-size);
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
   font-weight: 800;
   color: var(--color-text);
   text-decoration: none;
+}
+
+/* På smala mobiler visas bara ikonerna i menyn */
+@media (max-width: 420px) {
+  .nav-text {
+    display: none;
+  }
 }
 
 .header-link {
@@ -86,19 +131,41 @@ h2 {
 }
 
 .card {
+  position: relative;
+  min-width: 0; /* låt kortet krympa i rutnätet även om innehållet är brett */
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 20px;
+  padding: 20px 20px 20px 84px; /* plats för ikonen till vänster */
+  min-height: 96px;
+  justify-content: center;
   border-radius: var(--radius);
-  border-left: 8px solid;
+  border-bottom: 5px solid; /* "knapp-känsla": en tjockare kant i botten */
   text-decoration: none;
   color: var(--color-text);
   transition: transform 0.15s ease;
 }
 
+.card:hover {
+  transform: translateY(-2px) rotate(-0.5deg);
+}
+
 .card:active {
   transform: scale(0.97);
+}
+
+.card-icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  background: var(--color-surface);
+  font-size: 1.6rem;
+  transform: translateY(-50%) rotate(-6deg);
 }
 
 .card-label {
@@ -111,6 +178,8 @@ h2 {
 .card-title {
   font-size: 1.25rem;
   font-weight: 700;
+  /* Långa ord utan mellanslag får brytas i stället för att sticka ut ur kortet */
+  overflow-wrap: anywhere;
 }
 
 .card-shopping {
@@ -226,8 +295,9 @@ button.header-link {
 }
 
 .greeting {
-  margin: 0;
-  color: var(--color-text-muted);
+  margin: 0 0 4px;
+  font-weight: 800;
+  color: var(--color-on-bg);
 }
 
 .message {
@@ -392,6 +462,7 @@ button.header-link {
 
 .list-title {
   margin: 4px 0 16px;
+  overflow-wrap: anywhere;
 }
 
 .rename-form {
@@ -482,9 +553,18 @@ button.header-link {
 .item {
   display: flex;
   align-items: center;
-  border-radius: 12px;
+  border-radius: 14px;
   background: var(--color-surface);
+  box-shadow: var(--shadow);
   transition: opacity 0.2s ease;
+  animation: slide-in 0.25s ease; /* nya saker glider in */
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
 }
 
 .item-toggle {
@@ -690,13 +770,510 @@ button.header-link {
   width: 10px;
   height: 16px;
   border-radius: 2px;
-  animation-name: fall;
+  animation-name: confetti-fall;
   animation-timing-function: linear;
   animation-fill-mode: forwards;
 }
 
-@keyframes fall {
+@keyframes confetti-fall {
   to {
     transform: translateY(110vh) rotate(720deg);
+  }
+}
+
+/* Inloggning */
+.login-logo {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 26px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+  font-size: 3rem;
+  transform: rotate(-6deg);
+}
+
+/* =====================================================================
+   Årstidsteman: <html data-theme="..."> sätts i main.tsx.
+   Listornas färger behålls alltid så att man hittar rätt.
+   ===================================================================== */
+[data-theme='jul'] {
+  --color-primary: #c0262d;
+  --color-bg: #fdf6ee;
+  background-image: radial-gradient(rgb(192 38 45 / 0.08) 1.5px, transparent 1.5px);
+}
+
+[data-theme='vinter'] {
+  --color-primary: #2456c9;
+  --color-bg: #f2f7fd;
+  background-image: radial-gradient(rgb(36 86 201 / 0.08) 1.5px, transparent 1.5px);
+}
+
+[data-theme='var'] {
+  --color-primary: #c2306e;
+  --color-bg: #fdf6f8;
+  background-image: radial-gradient(rgb(194 48 110 / 0.08) 1.5px, transparent 1.5px);
+}
+
+[data-theme='sommar'] {
+  --color-primary: #00739a;
+  --color-bg: #fffbea;
+  background-image: radial-gradient(rgb(0 115 154 / 0.08) 1.5px, transparent 1.5px);
+}
+
+[data-theme='host'] {
+  --color-primary: #b54708;
+  --color-bg: #fbf4ec;
+  background-image: radial-gradient(rgb(181 71 8 / 0.08) 1.5px, transparent 1.5px);
+}
+
+/* Rad med julgransbelysning under sidhuvudet (bara jul) */
+.garland {
+  height: 18px;
+  margin: -4px -16px 8px;
+  background:
+    radial-gradient(circle, #e8b100 4px, transparent 5px) 0 6px / 48px 18px repeat-x,
+    radial-gradient(circle, #c0262d 4px, transparent 5px) 16px 6px / 48px 18px repeat-x,
+    radial-gradient(circle, #1b7f45 4px, transparent 5px) 32px 6px / 48px 18px repeat-x;
+  border-top: 2px solid #1b5e34;
+  animation: twinkle 1.6s steps(2) infinite;
+}
+
+@keyframes twinkle {
+  50% {
+    filter: brightness(1.35);
+  }
+}
+
+/* Tomteluva på loggan (bara jul) */
+.app-logo,
+.login-logo {
+  position: relative;
+}
+
+[data-theme='jul'] .app-logo::after,
+[data-theme='jul'] .login-logo::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  width: 22px;
+  height: 18px;
+  background: linear-gradient(#c0262d, #c0262d) 0 0 / 100% 70% no-repeat;
+  border-bottom: 5px solid #fff;
+  border-radius: 12px 12px 4px 4px;
+  transform: rotate(20deg);
+}
+
+/* Årstidens pynt i bakgrunden */
+.particles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  top: -40px;
+  color: #b9d4ee; /* färgen på snöflingorna; emojis har egna färger */
+  opacity: 0.6;
+  animation: fall linear infinite;
+}
+
+.particles.rising .particle {
+  top: auto;
+  bottom: -40px;
+  animation-name: rise;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) translateX(30px) rotate(180deg);
+  }
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) translateX(-20px);
+  }
+}
+
+/* Innehållet ska ligga ovanpå pyntet */
+.app-header,
+.garland,
+.greeting,
+.app-main {
+  position: relative;
+  z-index: 1;
+}
+
+/* Innehållet ligger på ett "papper" så att texten alltid är lättläst,
+   hur vild bakgrunden än är. */
+.app-main {
+  margin: 4px -8px 0;
+  padding: 4px 16px 24px;
+  border-radius: 28px;
+  background: var(--color-sheet);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.12);
+}
+
+/* Ikonväljare */
+.icon-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  gap: 6px;
+  width: 100%;
+}
+
+.icon-option {
+  min-height: var(--tap-size);
+  border: 3px solid transparent;
+  border-radius: 12px;
+  background: #f3f1ec;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.icon-option.selected {
+  border-color: var(--color-primary);
+  background: var(--color-surface);
+}
+/* Privata listor */
+.private-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #f3f1ec;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.private-toggle input {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  accent-color: var(--color-primary);
+}
+
+.private-toggle small {
+  display: block;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.private-badge {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.message-private {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 16px;
+  background: #f3f1ec;
+  color: var(--color-text);
+}
+
+/* Räknare "12/14" med stapel */
+.progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.progress-text {
+  font-weight: 900;
+  font-variant-numeric: tabular-nums; /* siffrorna hoppar inte när de ändras */
+}
+
+.progress-bar {
+  width: 80px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.08);
+  overflow: hidden;
+}
+
+.progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent, currentColor);
+  transition: width 0.3s ease;
+}
+
+.card-shopping {
+  --accent: var(--color-shopping);
+}
+
+.card-todo {
+  --accent: var(--color-todo);
+}
+
+.item-list-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.item-list-progress .progress {
+  margin-top: 0;
+  color: var(--color-text);
+}
+
+.item-list-progress .progress-bar {
+  width: 120px;
+}
+
+/* =====================================================================
+   Överdrivet årstidspynt (SeasonDecor.tsx)
+   ===================================================================== */
+
+/* Mörk bakgrund för jul och halloween, innehållet ligger på ljust papper */
+[data-theme='jul'] {
+  --color-bg: #0f4d2e;
+  --color-on-bg: #ffffff;
+  --color-sheet: #fff8ef;
+  background-image:
+    radial-gradient(rgb(255 255 255 / 0.25) 2px, transparent 2px),
+    radial-gradient(rgb(255 255 255 / 0.12) 1.5px, transparent 1.5px);
+  background-size: 34px 34px, 22px 22px;
+  background-position: 0 0, 11px 17px;
+  --card-badge: '🎀';
+}
+
+[data-theme='host'] {
+  --color-bg: #24133a;
+  --color-on-bg: #ffe2bf;
+  --color-sheet: #fff4e6;
+  background-image: radial-gradient(rgb(255 152 0 / 0.18) 1.5px, transparent 1.5px);
+  --card-badge: '🕷️';
+}
+
+[data-theme='vinter'] {
+  --card-badge: '❄️';
+}
+
+[data-theme='var'] {
+  --card-badge: '🌸';
+}
+
+[data-theme='sommar'] {
+  --card-badge: '🕶️';
+}
+
+/* Snöflingor syns bättre i vitt på mörk bakgrund */
+[data-theme='jul'] .particle {
+  color: #fff;
+  opacity: 0.9;
+}
+
+[data-theme='host'] .particle {
+  opacity: 0.8;
+}
+
+/* Sidor utan sidhuvud (inloggning m.m.) får ljust papper på mörka teman */
+[data-theme='jul'] .center-page,
+[data-theme='host'] .center-page {
+  background: var(--color-sheet);
+}
+
+/* Klistermärke i kortets hörn */
+.card::after {
+  content: var(--card-badge, none);
+  position: absolute;
+  top: -12px;
+  right: -6px;
+  font-size: 1.8rem;
+  transform: rotate(14deg);
+  animation: wiggle 2.4s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+  50% {
+    transform: rotate(-8deg) scale(1.1);
+  }
+}
+
+/* Snö på korten (jul och vinter) */
+[data-theme='jul'] .card::before,
+[data-theme='vinter'] .card::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 10px;
+  right: 30px;
+  height: 14px;
+  background:
+    radial-gradient(circle at 10px 10px, #fff 9px, transparent 10px) 0 0 / 26px 14px repeat-x;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.1));
+}
+
+/* Halloween: ikonerna på korten gungar lite spöklikt */
+[data-theme='host'] .card-icon {
+  animation: spooky 3s ease-in-out infinite;
+}
+
+@keyframes spooky {
+  50% {
+    transform: translateY(calc(-50% - 4px)) rotate(6deg);
+  }
+}
+
+/* Girlang som hänger under sidhuvudet */
+.bunting {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  height: 44px;
+  margin: 0 -16px 4px;
+  padding: 0 4px;
+  overflow: hidden;
+  border-top: 2px solid var(--color-on-bg);
+  pointer-events: none;
+}
+
+.bunting-item {
+  font-size: 1.5rem;
+  transform-origin: top center;
+  animation: swing 2s ease-in-out infinite alternate;
+}
+
+@keyframes swing {
+  from {
+    transform: rotate(-12deg);
+  }
+  to {
+    transform: rotate(12deg);
+  }
+}
+
+/* Pynt längs nederkanten av skärmen */
+.ground {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  height: 64px;
+  padding-bottom: 4px;
+  font-size: 2.2rem;
+  pointer-events: none;
+}
+
+/* "Marken": snödriva, gräs, sand eller mörk jord bakom pyntet */
+.ground::before {
+  content: '';
+  position: absolute;
+  inset: 24px -20px -20px;
+  z-index: -1;
+  border-radius: 50% 50% 0 0 / 30px 30px 0 0;
+}
+
+[data-theme='jul'] .ground::before,
+[data-theme='vinter'] .ground::before {
+  background: #fff;
+  box-shadow: 0 -4px 12px rgb(0 0 0 / 0.15);
+}
+
+[data-theme='var'] .ground::before {
+  background: #8bc34a;
+}
+
+[data-theme='sommar'] .ground::before {
+  background: linear-gradient(#ffe0a3, #f5c977);
+}
+
+[data-theme='host'] .ground::before {
+  background: #3b2318;
+}
+
+.ground-item {
+  animation: bob 2.6s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Något som flyger förbi högst upp: tomtens släde, en häxa, ett flygplan... */
+.flyer {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  z-index: 3;
+  font-size: 2rem;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: fly-by 16s linear infinite;
+}
+
+@keyframes fly-by {
+  0% {
+    transform: translateX(-60vw) translateY(0);
+  }
+  25% {
+    transform: translateX(10vw) translateY(-14px);
+  }
+  50% {
+    transform: translateX(60vw) translateY(10px);
+  }
+  /* Resten av tiden är den utanför skärmen, så att den inte stör hela tiden */
+  60%,
+  100% {
+    transform: translateX(130vw) translateY(0);
+  }
+}
+
+/* Häxan och släden flyger "baklänges" om emojin pekar åt vänster */
+[data-theme='jul'] .flyer,
+[data-theme='host'] .flyer,
+[data-theme='vinter'] .flyer {
+  scale: -1 1;
+}
+
+/* Stor dekoration i hörnet: sol på sommaren, spindelnät på hösten */
+.corner-decor {
+  position: fixed;
+  top: -18px;
+  right: -18px;
+  z-index: 0;
+  font-size: 7rem;
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+[data-theme='sommar'] .corner-decor {
+  animation: spin 30s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
   }
 }

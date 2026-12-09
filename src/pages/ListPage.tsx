@@ -3,7 +3,8 @@ import { Link, useNavigate, useParams } from 'react-router'
 import ItemList from '../lists/ItemList'
 import { errorMessage } from '../lib/errors'
 import { supabase } from '../lib/supabase'
-import { listTypeLabel, type List } from '../lib/types'
+import IconPicker from '../lists/IconPicker'
+import { listIcon, listTypeLabel, type List } from '../lib/types'
 import { useRealtime } from '../lib/useRealtime'
 
 // En enskild vanlig lista med sina saker.
@@ -15,6 +16,7 @@ export default function ListPage() {
   const [list, setList] = useState<List | null | undefined>(undefined)
   const [editing, setEditing] = useState(false)
   const [newName, setNewName] = useState('')
+  const [newIcon, setNewIcon] = useState('')
   const [error, setError] = useState<string | null>(null)
 
   function load() {
@@ -33,6 +35,7 @@ export default function ListPage() {
 
   function startEditing() {
     setNewName(list!.name)
+    setNewIcon(listIcon(list!))
     setEditing(true)
   }
 
@@ -40,7 +43,7 @@ export default function ListPage() {
     e.preventDefault()
     const { data, error } = await supabase
       .from('lists')
-      .update({ name: newName.trim() })
+      .update({ name: newName.trim(), icon: newIcon })
       .eq('id', listId!)
       .select()
       .single()
@@ -52,6 +55,22 @@ export default function ListPage() {
       setEditing(false)
       setError(null)
     }
+  }
+
+  // Gör en privat lista synlig för alla. Går inte att ångra
+  // (databasen tillåter inte att en delad lista blir privat igen).
+  async function share() {
+    if (!window.confirm('Dela listan med hela hushållet? Den kan inte bli privat igen.')) return
+
+    const { data, error } = await supabase
+      .from('lists')
+      .update({ owner_id: null })
+      .eq('id', listId!)
+      .select()
+      .single()
+
+    if (error) setError(errorMessage(error))
+    else setList(data as List)
   }
 
   async function deleteList() {
@@ -94,6 +113,7 @@ export default function ListPage() {
             autoFocus
             required
           />
+          <IconPicker value={newIcon} onChange={setNewIcon} />
           <button type="submit" className="button button-small">
             Spara
           </button>
@@ -102,17 +122,28 @@ export default function ListPage() {
           </button>
         </form>
       ) : (
-        <h1 className="list-title">{list.name}</h1>
+        <h1 className="list-title">
+          <span aria-hidden="true">{listIcon(list)}</span> {list.name}
+        </h1>
       )}
 
       {error && <p className="message message-error">{error}</p>}
+
+      {list.owner_id && (
+        <div className="message message-private">
+          <span>🔒 Privat lista. Bara du kan se den.</span>
+          <button type="button" className="link-button" onClick={share}>
+            Dela med hushållet
+          </button>
+        </div>
+      )}
 
       <ItemList list={list} />
 
       {!editing && (
         <div className="list-actions">
           <button type="button" className="link-button" onClick={startEditing}>
-            Byt namn
+            Byt namn eller ikon
           </button>
           <button type="button" className="link-button danger" onClick={deleteList}>
             Ta bort lista

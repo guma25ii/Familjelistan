@@ -3,14 +3,17 @@ import { useNavigate } from 'react-router'
 import { useHousehold } from '../household/HouseholdContext'
 import { errorMessage } from '../lib/errors'
 import { supabase } from '../lib/supabase'
-import { listTypeLabel, type ListType } from '../lib/types'
+import { listTypeIcon, listTypeLabel, type ListType } from '../lib/types'
+import IconPicker from './IconPicker'
 
 // Formulär för en ny lista. Visas när man trycker på "+ Ny lista".
 export default function NewListForm({ onCancel }: { onCancel: () => void }) {
-  const { household } = useHousehold()
+  const { household, membership } = useHousehold()
   const navigate = useNavigate()
   const [name, setName] = useState('')
   const [type, setType] = useState<ListType>('shopping')
+  const [isPrivate, setIsPrivate] = useState(false)
+  const [icon, setIcon] = useState<string | null>(null) // null = typens standardikon
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
 
@@ -22,7 +25,13 @@ export default function NewListForm({ onCancel }: { onCancel: () => void }) {
     // .select().single() gör att vi får tillbaka den nya raden, med id.
     const { data, error } = await supabase
       .from('lists')
-      .insert({ household_id: household!.id, name: name.trim(), type })
+      .insert({
+        household_id: household!.id,
+        name: name.trim(),
+        type,
+        owner_id: isPrivate ? membership!.user_id : null, // privat = jag äger den
+        icon,
+      })
       .select()
       .single()
 
@@ -65,6 +74,19 @@ export default function NewListForm({ onCancel }: { onCancel: () => void }) {
           </button>
         ))}
       </div>
+
+      <div className="field">
+        Ikon
+        <IconPicker value={icon ?? listTypeIcon[type]} onChange={setIcon} />
+      </div>
+
+      <label className="private-toggle">
+        <input type="checkbox" checked={isPrivate} onChange={(e) => setIsPrivate(e.target.checked)} />
+        <span>
+          🔒 Bara för mig
+          <small>Ingen annan i hushållet kan se listan. Bra för t.ex. presenter!</small>
+        </span>
+      </label>
 
       {error && <p className="message message-error">{error}</p>}
 
