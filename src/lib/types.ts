@@ -35,3 +35,12 @@ export const listTypeLabel: Record<ListType, string> = {
   shopping: 'Inköpslista',
   todo: 'Att göra',
 }
+
+export type Item = {
+  id: string
+  list_id: string
+  household_id: string
+  text: string
+  is_done: boolean
+  created_at: string
+}
