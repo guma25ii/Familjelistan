@@ -1,0 +1,167 @@
+/*
+  Färger och mått samlade som CSS-variabler, så att vi kan
+  ändra utseendet på ett ställe. Putsas vidare i steg 9.
+*/
+:root {
+  /* Inköpslistor: grön */
+  --color-shopping: #1b7f45;
+  --color-shopping-light: #dff5e7;
+
+  /* Att göra-listor: lila */
+  --color-todo: #5b3fd6;
+  --color-todo-light: #ebe6ff;
+
+  /* Projekt: orange */
+  --color-project: #b34a00;
+  --color-project-light: #ffe9d6;
+
+  --color-text: #1f2430;
+  --color-text-muted: #5c6474;
+  --color-bg: #fffaf3;
+  --color-surface: #ffffff;
+  --color-primary: #2f5bea;
+
+  --radius: 16px;
+  --tap-size: 48px; /* minsta höjd för knappar, lätt att träffa med tummen */
+
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2 {
+  line-height: 1.2;
+}
+
+/* Layout */
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 16px 32px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+}
+
+.app-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.header-link {
+  min-height: var(--tap-size);
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.section {
+  margin-top: 16px;
+}
+
+/* Kort på startsidan: en kolumn på mobil, fler på bredare skärmar */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px;
+  border-radius: var(--radius);
+  border-left: 8px solid;
+  text-decoration: none;
+  color: var(--color-text);
+  transition: transform 0.15s ease;
+}
+
+.card:active {
+  transform: scale(0.97);
+}
+
+.card-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.card-shopping {
+  background: var(--color-shopping-light);
+  border-color: var(--color-shopping);
+}
+.card-shopping .card-label {
+  color: var(--color-shopping);
+}
+
+.card-todo {
+  background: var(--color-todo-light);
+  border-color: var(--color-todo);
+}
+.card-todo .card-label {
+  color: var(--color-todo);
+}
+
+.card-project {
+  background: var(--color-project-light);
+  border-color: var(--color-project);
+}
+.card-project .card-label {
+  color: var(--color-project);
+}
+
+/* Knappar och övrigt */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-size);
+  padding: 0 24px;
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.center-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  text-align: center;
+}
+
+.placeholder {
+  color: var(--color-text-muted);
+}
