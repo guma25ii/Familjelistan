@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Navigate } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
 import { toSwedish } from '../auth/errorMessages'
+import { isChristmas } from '../lib/season'
 import { supabase } from '../lib/supabase'
 
 type Mode = 'login' | 'signup'
@@ -55,6 +56,9 @@ export default function LoginPage() {
 
   return (
     <div className="center-page">
+      <div className="login-logo" aria-hidden="true">
+        {isChristmas ? '🎄' : '📝'}
+      </div>
       <h1>Familjelistan</h1>
       <p className="placeholder">{isSignup ? 'Skapa ett nytt konto' : 'Logga in för att fortsätta'}</p>
 

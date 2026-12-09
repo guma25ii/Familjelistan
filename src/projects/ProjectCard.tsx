@@ -9,11 +9,14 @@ export default function ProjectCard({ project }: { project: ProjectWithCounts })
 
   return (
     <Link to={`/projekt/${project.id}`} className="card card-project">
+      <span className="card-icon" aria-hidden="true">
+        🔨
+      </span>
       <span className="card-label">Projekt</span>
       <span className="card-title">{project.name}</span>
       <span className="card-counts">
-        <span className="count count-shopping">{toBuy} kvar att köpa</span>
-        <span className="count count-todo">{toDo} kvar att göra</span>
+        <span className="count count-shopping">🛒 {toBuy} kvar att köpa</span>
+        <span className="count count-todo">✅ {toDo} kvar att göra</span>
       </span>
     </Link>
   )

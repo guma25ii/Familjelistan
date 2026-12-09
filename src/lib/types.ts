@@ -36,6 +36,11 @@ export const listTypeLabel: Record<ListType, string> = {
   todo: 'Att göra',
 }
 
+export const listTypeIcon: Record<ListType, string> = {
+  shopping: '🛒',
+  todo: '✅',
+}
+
 export type Item = {
   id: string
   list_id: string

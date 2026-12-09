@@ -1,8 +1,12 @@
 import { useState } from 'react'
+import { isChristmas } from '../lib/season'
 
 // En liten fest när ett projekt blir klart: konfetti som faller
 // och ett grattis-meddelande. Ren CSS-animation, inga bibliotek.
-const COLORS = ['#1b7f45', '#5b3fd6', '#b34a00', '#2f5bea', '#e8b100', '#e0457b']
+// I december: röd, grön, guld och vit konfetti.
+const COLORS = isChristmas
+  ? ['#c62828', '#1b7f45', '#e8b100', '#ffffff', '#c62828', '#1b7f45']
+  : ['#1b7f45', '#5b3fd6', '#b34a00', '#2f5bea', '#e8b100', '#e0457b']
 
 export default function Celebration({ name }: { name: string }) {
   // 40 konfettibitar med slumpad position, färg, fördröjning och fart.
@@ -25,7 +29,7 @@ export default function Celebration({ name }: { name: string }) {
         />
       ))}
       <div className="celebration-card">
-        <div className="celebration-emoji">🎉</div>
+        <div className="celebration-emoji">{isChristmas ? '🎅' : '🎉'}</div>
         <h2>Bra jobbat!</h2>
         <p>
           <strong>{name}</strong> är klart och har flyttats till arkivet.

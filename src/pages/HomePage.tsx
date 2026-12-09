@@ -6,7 +6,7 @@ import ProjectCard from '../projects/ProjectCard'
 import { fetchProjects } from '../projects/projectQueries'
 import { errorMessage } from '../lib/errors'
 import { supabase } from '../lib/supabase'
-import { listTypeLabel, type List, type ProjectWithCounts } from '../lib/types'
+import { listTypeIcon, listTypeLabel, type List, type ProjectWithCounts } from '../lib/types'
 import { useHousehold } from '../household/HouseholdContext'
 import { useRealtime } from '../lib/useRealtime'
 
@@ -54,7 +54,7 @@ export default function HomePage() {
     <>
       <section className="section">
         <div className="section-header">
-          <h2>Listor</h2>
+          <h2>📋 Listor</h2>
           {!showForm && (
             <button type="button" className="button button-small" onClick={() => setShowForm(true)}>
               + Ny lista
@@ -72,6 +72,9 @@ export default function HomePage() {
         <div className="card-grid">
           {lists?.map((list) => (
             <Link key={list.id} to={`/lista/${list.id}`} className={`card card-${list.type}`}>
+              <span className="card-icon" aria-hidden="true">
+                {listTypeIcon[list.type]}
+              </span>
               <span className="card-label">{listTypeLabel[list.type]}</span>
               <span className="card-title">{list.name}</span>
             </Link>
@@ -81,7 +84,7 @@ export default function HomePage() {
 
       <section className="section">
         <div className="section-header">
-          <h2>Projekt</h2>
+          <h2>🔨 Projekt</h2>
           {!showProjectForm && (
             <button
               type="button"
