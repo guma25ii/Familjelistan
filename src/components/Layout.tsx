@@ -1,17 +1,18 @@
 import { Link, Outlet } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
-import { theme } from '../lib/season'
+import { useTheme } from '../lib/season'
 import SeasonParticles from './SeasonParticles'
 
 // Gemensam ram för alla inloggade sidor: sidhuvud överst,
 // och <Outlet /> visar den sida som matchar URL:en.
 export default function Layout() {
   const { session } = useAuth()
+  const theme = useTheme()
   const name = session?.user.user_metadata.display_name as string | undefined
 
   return (
     <div className="app">
-      <SeasonParticles />
+      <SeasonParticles key={theme.name} />
 
       <header className="app-header">
         <Link to="/" className="app-title">

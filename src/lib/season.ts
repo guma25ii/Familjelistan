@@ -1,3 +1,5 @@
+import { useSyncExternalStore } from 'react'
+
 // Årstidsteman. Temat väljs automatiskt efter månad:
 //   december        -> jul
 //   januari-februari -> vinter
@@ -8,6 +10,10 @@
 // För att prova ett annat tema: lägg till ?tema=var (eller jul, vinter,
 // sommar, host) i adressen. ?tema=auto går tillbaka till automatiskt.
 // Valet sparas i webbläsaren tills man ändrar det igen.
+//
+// ?tema=visning byter tema var femte sekund, för att visa upp alla.
+// Det sparas inte: laddar man om sidan är det vanligt tema igen.
+
 
 export type ThemeName = 'jul' | 'vinter' | 'var' | 'sommar' | 'host'
 
@@ -79,11 +85,44 @@ function themeForMonth(month: number): ThemeName {
 
 function readOverride(): ThemeName | null {
   const param = new URLSearchParams(window.location.search).get('tema')
-  if (param === 'auto') localStorage.removeItem('tema')
+  if (param === 'auto' || param === 'visning') localStorage.removeItem('tema')
   else if (param && param in THEMES) localStorage.setItem('tema', param)
   const saved = localStorage.getItem('tema')
   return saved && saved in THEMES ? (saved as ThemeName) : null
 }
 
-// Räknas ut en gång när appen startar.
-export const theme: Theme = THEMES[readOverride() ?? themeForMonth(new Date().getMonth())]
+// ---------------------------------------------------------------------
+// Temat som en liten "store": ett värde plus en lista med lyssnare.
+// Komponenter läser det med useTheme() och ritas om när det byts.
+// ---------------------------------------------------------------------
+let current: Theme = THEMES[readOverride() ?? themeForMonth(new Date().getMonth())]
+const listeners = new Set<() => void>()
+
+function setTheme(next: Theme) {
+  current = next
+  document.documentElement.dataset.theme = next.name // CSS byter färger
+  listeners.forEach((listener) => listener())
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener)
+  return () => listeners.delete(listener)
+}
+
+// useSyncExternalStore är Reacts sätt att läsa data som lever utanför React.
+export function useTheme(): Theme {
+  return useSyncExternalStore(subscribe, () => current)
+}
+
+// Sätt startvärdet på <html> direkt när appen laddas.
+setTheme(current)
+
+// Visningsläge: gå runt bland alla teman, ett var femte sekund.
+if (new URLSearchParams(window.location.search).get('tema') === 'visning') {
+  const order = Object.values(THEMES)
+  let index = order.indexOf(current)
+  setInterval(() => {
+    index = (index + 1) % order.length
+    setTheme(order[index])
+  }, 5000)
+}

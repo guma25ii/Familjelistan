@@ -5,10 +5,9 @@ import '@fontsource-variable/nunito' // typsnittet följer med i bygget, ingen e
 import './index.css'
 import App from './App.tsx'
 import AuthProvider from './auth/AuthProvider.tsx'
-import { theme } from './lib/season.ts'
-
-// data-theme på <html> låter CSS byta färger efter årstid.
-document.documentElement.dataset.theme = theme.name
+// Importen räcker: season.ts sätter data-theme på <html> när den laddas,
+// så att CSS kan byta färger efter årstid.
+import './lib/season.ts'
 
 // BrowserRouter gör att URL:en i adressfältet styr vilken sida som visas.
 // AuthProvider gör inloggningsläget tillgängligt i hela appen.

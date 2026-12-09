@@ -1,10 +1,13 @@
 import { useState } from 'react'
-import { theme } from '../lib/season'
+import { useTheme, type Theme } from '../lib/season'
 
 // Årstidens pynt i bakgrunden: snö, blommor, löv osv.
 // Rent dekorativt: syns inte för skärmläsare och går inte att klicka på.
+// Layout ger komponenten key={tema}, så att den skapas på nytt (och
+// slumpar nytt pynt) när temat byts.
 export default function SeasonParticles() {
-  const [particles] = useState(makeParticles) // slumpas bara en gång
+  const theme = useTheme()
+  const [particles] = useState(() => makeParticles(theme)) // slumpas bara en gång
 
   return (
     <div className={`particles${theme.rising ? ' rising' : ''}`} aria-hidden="true">
@@ -26,7 +29,7 @@ export default function SeasonParticles() {
   )
 }
 
-function makeParticles() {
+function makeParticles(theme: Theme) {
   // Snö får vara tätare än emoji-pynt, som annars tar för mycket fokus.
   const count = theme.particles[0] === '❄' ? 24 : 12
   return Array.from({ length: count }, (_, i) => ({

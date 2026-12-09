@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Navigate } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
 import { toSwedish } from '../auth/errorMessages'
-import { theme } from '../lib/season'
+import { useTheme } from '../lib/season'
 import { supabase } from '../lib/supabase'
 
 type Mode = 'login' | 'signup'
@@ -10,6 +10,7 @@ type Mode = 'login' | 'signup'
 // En sida för både inloggning och nytt konto, med en knapp för att växla.
 export default function LoginPage() {
   const { session } = useAuth()
+  const theme = useTheme()
   const [mode, setMode] = useState<Mode>('login')
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
