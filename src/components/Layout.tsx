@@ -1,6 +1,7 @@
 import { Link, Outlet } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
 import { useTheme } from '../lib/season'
+import SeasonDecor from './SeasonDecor'
 import SeasonParticles from './SeasonParticles'
 
 // Gemensam ram för alla inloggade sidor: sidhuvud överst,
@@ -33,6 +34,7 @@ export default function Layout() {
         </nav>
       </header>
       {theme.name === 'jul' && <div className="garland" aria-hidden="true" />}
+      <SeasonDecor theme={theme} />
 
       {name && <p className="greeting">{theme.greeting(name)}</p>}
 

@@ -21,6 +21,8 @@
   --color-bg: #fffaf3;
   --color-surface: #ffffff;
   --color-primary: #2f5bea;
+  --color-on-bg: var(--color-text); /* text som ligger direkt på bakgrunden */
+  --color-sheet: rgb(255 253 249 / 0.94); /* "pappret" som innehållet ligger på */
 
   --radius: 20px;
   --shadow: 0 2px 0 rgb(0 0 0 / 0.06), 0 6px 16px rgb(0 0 0 / 0.06);
@@ -54,7 +56,7 @@ h2 {
 .app {
   max-width: 1000px;
   margin: 0 auto;
-  padding: 0 16px 32px;
+  padding: 0 16px 96px; /* plats nertill för årstidspyntet */
 }
 
 .app-header {
@@ -65,6 +67,7 @@ h2 {
 }
 
 .app-title {
+  color: var(--color-on-bg) !important;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -292,9 +295,9 @@ button.header-link {
 }
 
 .greeting {
-  margin: 0;
-  font-weight: 700;
-  color: var(--color-text-muted);
+  margin: 0 0 4px;
+  font-weight: 800;
+  color: var(--color-on-bg);
 }
 
 .message {
@@ -907,6 +910,16 @@ button.header-link {
   z-index: 1;
 }
 
+/* Innehållet ligger på ett "papper" så att texten alltid är lättläst,
+   hur vild bakgrunden än är. */
+.app-main {
+  margin: 4px -8px 0;
+  padding: 4px 16px 24px;
+  border-radius: 28px;
+  background: var(--color-sheet);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.12);
+}
+
 /* Ikonväljare */
 .icon-picker {
   display: grid;
@@ -1028,4 +1041,239 @@ button.header-link {
 
 .item-list-progress .progress-bar {
   width: 120px;
+}
+
+/* =====================================================================
+   Överdrivet årstidspynt (SeasonDecor.tsx)
+   ===================================================================== */
+
+/* Mörk bakgrund för jul och halloween, innehållet ligger på ljust papper */
+[data-theme='jul'] {
+  --color-bg: #0f4d2e;
+  --color-on-bg: #ffffff;
+  --color-sheet: #fff8ef;
+  background-image:
+    radial-gradient(rgb(255 255 255 / 0.25) 2px, transparent 2px),
+    radial-gradient(rgb(255 255 255 / 0.12) 1.5px, transparent 1.5px);
+  background-size: 34px 34px, 22px 22px;
+  background-position: 0 0, 11px 17px;
+  --card-badge: '🎀';
+}
+
+[data-theme='host'] {
+  --color-bg: #24133a;
+  --color-on-bg: #ffe2bf;
+  --color-sheet: #fff4e6;
+  background-image: radial-gradient(rgb(255 152 0 / 0.18) 1.5px, transparent 1.5px);
+  --card-badge: '🕷️';
+}
+
+[data-theme='vinter'] {
+  --card-badge: '❄️';
+}
+
+[data-theme='var'] {
+  --card-badge: '🌸';
+}
+
+[data-theme='sommar'] {
+  --card-badge: '🕶️';
+}
+
+/* Snöflingor syns bättre i vitt på mörk bakgrund */
+[data-theme='jul'] .particle {
+  color: #fff;
+  opacity: 0.9;
+}
+
+[data-theme='host'] .particle {
+  opacity: 0.8;
+}
+
+/* Sidor utan sidhuvud (inloggning m.m.) får ljust papper på mörka teman */
+[data-theme='jul'] .center-page,
+[data-theme='host'] .center-page {
+  background: var(--color-sheet);
+}
+
+/* Klistermärke i kortets hörn */
+.card::after {
+  content: var(--card-badge, none);
+  position: absolute;
+  top: -12px;
+  right: -6px;
+  font-size: 1.8rem;
+  transform: rotate(14deg);
+  animation: wiggle 2.4s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+  50% {
+    transform: rotate(-8deg) scale(1.1);
+  }
+}
+
+/* Snö på korten (jul och vinter) */
+[data-theme='jul'] .card::before,
+[data-theme='vinter'] .card::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 10px;
+  right: 30px;
+  height: 14px;
+  background:
+    radial-gradient(circle at 10px 10px, #fff 9px, transparent 10px) 0 0 / 26px 14px repeat-x;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.1));
+}
+
+/* Halloween: ikonerna på korten gungar lite spöklikt */
+[data-theme='host'] .card-icon {
+  animation: spooky 3s ease-in-out infinite;
+}
+
+@keyframes spooky {
+  50% {
+    transform: translateY(calc(-50% - 4px)) rotate(6deg);
+  }
+}
+
+/* Girlang som hänger under sidhuvudet */
+.bunting {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  height: 44px;
+  margin: 0 -16px 4px;
+  padding: 0 4px;
+  overflow: hidden;
+  border-top: 2px solid var(--color-on-bg);
+  pointer-events: none;
+}
+
+.bunting-item {
+  font-size: 1.5rem;
+  transform-origin: top center;
+  animation: swing 2s ease-in-out infinite alternate;
+}
+
+@keyframes swing {
+  from {
+    transform: rotate(-12deg);
+  }
+  to {
+    transform: rotate(12deg);
+  }
+}
+
+/* Pynt längs nederkanten av skärmen */
+.ground {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  height: 64px;
+  padding-bottom: 4px;
+  font-size: 2.2rem;
+  pointer-events: none;
+}
+
+/* "Marken": snödriva, gräs, sand eller mörk jord bakom pyntet */
+.ground::before {
+  content: '';
+  position: absolute;
+  inset: 24px -20px -20px;
+  z-index: -1;
+  border-radius: 50% 50% 0 0 / 30px 30px 0 0;
+}
+
+[data-theme='jul'] .ground::before,
+[data-theme='vinter'] .ground::before {
+  background: #fff;
+  box-shadow: 0 -4px 12px rgb(0 0 0 / 0.15);
+}
+
+[data-theme='var'] .ground::before {
+  background: #8bc34a;
+}
+
+[data-theme='sommar'] .ground::before {
+  background: linear-gradient(#ffe0a3, #f5c977);
+}
+
+[data-theme='host'] .ground::before {
+  background: #3b2318;
+}
+
+.ground-item {
+  animation: bob 2.6s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Något som flyger förbi högst upp: tomtens släde, en häxa, ett flygplan... */
+.flyer {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  z-index: 3;
+  font-size: 2rem;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: fly-by 16s linear infinite;
+}
+
+@keyframes fly-by {
+  0% {
+    transform: translateX(-60vw) translateY(0);
+  }
+  25% {
+    transform: translateX(10vw) translateY(-14px);
+  }
+  50% {
+    transform: translateX(60vw) translateY(10px);
+  }
+  /* Resten av tiden är den utanför skärmen, så att den inte stör hela tiden */
+  60%,
+  100% {
+    transform: translateX(130vw) translateY(0);
+  }
+}
+
+/* Häxan och släden flyger "baklänges" om emojin pekar åt vänster */
+[data-theme='jul'] .flyer,
+[data-theme='host'] .flyer,
+[data-theme='vinter'] .flyer {
+  scale: -1 1;
+}
+
+/* Stor dekoration i hörnet: sol på sommaren, spindelnät på hösten */
+.corner-decor {
+  position: fixed;
+  top: -18px;
+  right: -18px;
+  z-index: 0;
+  font-size: 7rem;
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+[data-theme='sommar'] .corner-decor {
+  animation: spin 30s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
 }

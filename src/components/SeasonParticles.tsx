@@ -31,12 +31,12 @@ export default function SeasonParticles() {
 
 function makeParticles(theme: Theme) {
   // Snö får vara tätare än emoji-pynt, som annars tar för mycket fokus.
-  const count = theme.particles[0] === '❄' ? 24 : 12
+  const count = theme.particles[0] === '❄' ? 45 : 22
   return Array.from({ length: count }, (_, i) => ({
     symbol: theme.particles[i % theme.particles.length],
     left: Math.random() * 100,
-    size: 12 + Math.random() * 12,
-    duration: 10 + Math.random() * 10,
+    size: 14 + Math.random() * 22,
+    duration: 9 + Math.random() * 10,
     delay: Math.random() * 20,
   }))
 }

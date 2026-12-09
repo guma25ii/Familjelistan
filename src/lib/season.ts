@@ -25,6 +25,10 @@ export type Theme = {
   rising: boolean // true = flyter uppåt i stället för att falla
   celebrationEmoji: string
   confetti: string[] // färger på konfettin när ett projekt blir klart
+  bunting: string[] // girlang som hänger under sidhuvudet
+  ground: string[] // pynt längs nederkanten av skärmen
+  flyer: string // något som flyger förbi högst upp då och då
+  corner?: string // stor dekoration i ett hörn
 }
 
 const THEMES: Record<ThemeName, Theme> = {
@@ -36,6 +40,9 @@ const THEMES: Record<ThemeName, Theme> = {
     rising: false,
     celebrationEmoji: '🎅',
     confetti: ['#c62828', '#1b7f45', '#e8b100', '#ffffff'],
+    bunting: ['🎁', '🔔', '🍬', '⭐', '🎀', '🧦'],
+    ground: ['🎄', '🎁', '⛄', '🎄', '🦌', '🎁', '🎄', '🍪', '🎄'],
+    flyer: '🦌🦌🦌🛷🎅',
   },
   vinter: {
     name: 'vinter',
@@ -45,6 +52,9 @@ const THEMES: Record<ThemeName, Theme> = {
     rising: false,
     celebrationEmoji: '⛄',
     confetti: ['#2f5bea', '#7fb3ff', '#ffffff', '#b9d4ee'],
+    bunting: ['❄️', '🧊', '❄️', '🧣'],
+    ground: ['🌲', '⛄', '🌲', '⛷️', '🌲', '🐧', '🌲', '⛄', '🌲'],
+    flyer: '🐦‍⬛',
   },
   var: {
     name: 'var',
@@ -54,6 +64,9 @@ const THEMES: Record<ThemeName, Theme> = {
     rising: false,
     celebrationEmoji: '🐣',
     confetti: ['#f48fb1', '#ffd54f', '#81c784', '#ba68c8'],
+    bunting: ['🌸', '🌼', '🌷', '🦋', '🐣', '🥚'],
+    ground: ['🌷', '🌱', '🐣', '🌼', '🌷', '🐰', '🌱', '🌷', '🌼'],
+    flyer: '🐝',
   },
   sommar: {
     name: 'sommar',
@@ -63,6 +76,10 @@ const THEMES: Record<ThemeName, Theme> = {
     rising: true,
     celebrationEmoji: '😎',
     confetti: ['#00a6d6', '#ffd54f', '#ff7043', '#4dd0e1'],
+    bunting: ['🍉', '🍦', '🌞', '🍓', '🏐', '🕶️'],
+    ground: ['🏖️', '🌊', '🐚', '⛱️', '🌊', '🦀', '🌴', '🌊', '🏄'],
+    flyer: '✈️',
+    corner: '🌞',
   },
   host: {
     name: 'host',
@@ -72,6 +89,10 @@ const THEMES: Record<ThemeName, Theme> = {
     rising: false,
     celebrationEmoji: '🎃',
     confetti: ['#e65100', '#6d4c41', '#fbc02d', '#5e35b1'],
+    bunting: ['🎃', '🦇', '👻', '🍬', '🕷️', '💀'],
+    ground: ['🎃', '🍂', '🪦', '🎃', '🍄', '🕯️', '🪦', '🎃', '🍁'],
+    flyer: '🧙‍♀️',
+    corner: '🕸️',
   },
 }
 
