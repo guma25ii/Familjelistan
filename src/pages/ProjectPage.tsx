@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { errorMessage } from '../lib/errors'
 import { supabase } from '../lib/supabase'
 import { listTypeLabel, type List, type Project } from '../lib/types'
+import { useRealtime } from '../lib/useRealtime'
 import ItemList from '../lists/ItemList'
 import Celebration from '../projects/Celebration'
 
@@ -20,7 +21,7 @@ export default function ProjectPage() {
   const [error, setError] = useState<string | null>(null)
   const [celebrating, setCelebrating] = useState(false)
 
-  useEffect(() => {
+  function load() {
     // Projektet och dess listor i ett anrop.
     supabase
       .from('projects')
@@ -28,7 +29,12 @@ export default function ProjectPage() {
       .eq('id', projectId!)
       .maybeSingle()
       .then(({ data }) => setProject(data as ProjectWithLists | null))
-  }, [projectId])
+  }
+
+  useEffect(load, [projectId])
+
+  // Namnbyte, klart/återställt eller borttaget av någon annan.
+  useRealtime('projects', `id=eq.${projectId}`, load)
 
   // Uppdaterar projektet och lägger in det nya värdet i state.
   async function update(changes: Partial<Project>) {

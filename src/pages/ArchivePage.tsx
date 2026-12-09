@@ -4,18 +4,25 @@ import { errorMessage } from '../lib/errors'
 import { supabase } from '../lib/supabase'
 import type { ProjectWithCounts } from '../lib/types'
 import { fetchProjects } from '../projects/projectQueries'
+import { useHousehold } from '../household/HouseholdContext'
+import { useRealtime } from '../lib/useRealtime'
 
 // Klara projekt, senast klara först. Kan öppnas eller återställas.
 export default function ArchivePage() {
   const [projects, setProjects] = useState<ProjectWithCounts[] | null>(null)
   const [error, setError] = useState<string | null>(null)
 
-  useEffect(() => {
+  const { household } = useHousehold()
+
+  function load() {
     fetchProjects(true).then(({ data, error }) => {
       if (error) setError(errorMessage(error))
       else setProjects(data as ProjectWithCounts[])
     })
-  }, [])
+  }
+
+  useEffect(load, [])
+  useRealtime('projects', `household_id=eq.${household!.id}`, load)
 
   async function restore(id: string) {
     const { error } = await supabase.from('projects').update({ completed_at: null }).eq('id', id)

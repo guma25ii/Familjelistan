@@ -7,6 +7,8 @@ import { fetchProjects } from '../projects/projectQueries'
 import { errorMessage } from '../lib/errors'
 import { supabase } from '../lib/supabase'
 import { listTypeLabel, type List, type ProjectWithCounts } from '../lib/types'
+import { useHousehold } from '../household/HouseholdContext'
+import { useRealtime } from '../lib/useRealtime'
 
 // Startsidan: vanliga listor och projekt som två sektioner med kort.
 export default function HomePage() {
@@ -16,7 +18,10 @@ export default function HomePage() {
   const [projects, setProjects] = useState<ProjectWithCounts[] | null>(null)
   const [showProjectForm, setShowProjectForm] = useState(false)
 
-  useEffect(() => {
+  const { household } = useHousehold()
+
+  // Hämtar listor och projekt. Körs vid start och vid varje ändring i realtid.
+  function load() {
     // Bara vanliga listor, alltså de som inte hör till ett projekt.
     // RLS ser till att vi bara får vårt eget hushålls listor.
     supabase
@@ -34,7 +39,16 @@ export default function HomePage() {
       if (error) setError(errorMessage(error))
       else setProjects(data as ProjectWithCounts[])
     })
-  }, [])
+  }
+
+  useEffect(load, [])
+
+  // Startsidan påverkas av ändringar i alla tre tabellerna
+  // (sakerna behövs för räknarna på projektkorten).
+  const filter = `household_id=eq.${household!.id}`
+  useRealtime('lists', filter, load)
+  useRealtime('projects', filter, load)
+  useRealtime('items', filter, load)
 
   return (
     <>

@@ -3,6 +3,7 @@ import { useHousehold } from '../household/HouseholdContext'
 import { errorMessage } from '../lib/errors'
 import { supabase } from '../lib/supabase'
 import type { HouseholdMember } from '../lib/types'
+import { useRealtime } from '../lib/useRealtime'
 
 // Visar hushållets inbjudningskod och medlemmar.
 // Admin kan godkänna nya medlemmar och ta bort medlemmar.
@@ -30,6 +31,9 @@ export default function HouseholdPage() {
   useEffect(() => {
     fetchMembers().then(apply)
   }, [])
+
+  // Nya ansökningar och godkännanden syns direkt.
+  useRealtime('household_members', `household_id=eq.${household!.id}`, loadMembers)
 
   async function approve(userId: string) {
     const { error } = await supabase.rpc('approve_member', { p_user_id: userId })
