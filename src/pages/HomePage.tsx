@@ -1,15 +1,20 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import NewListForm from '../lists/NewListForm'
+import NewProjectForm from '../projects/NewProjectForm'
+import ProjectCard from '../projects/ProjectCard'
+import { fetchProjects } from '../projects/projectQueries'
 import { errorMessage } from '../lib/errors'
 import { supabase } from '../lib/supabase'
-import { listTypeLabel, type List } from '../lib/types'
+import { listTypeLabel, type List, type ProjectWithCounts } from '../lib/types'
 
 // Startsidan: vanliga listor och projekt som två sektioner med kort.
 export default function HomePage() {
   const [lists, setLists] = useState<List[] | null>(null) // null = laddar
   const [error, setError] = useState<string | null>(null)
   const [showForm, setShowForm] = useState(false)
+  const [projects, setProjects] = useState<ProjectWithCounts[] | null>(null)
+  const [showProjectForm, setShowProjectForm] = useState(false)
 
   useEffect(() => {
     // Bara vanliga listor, alltså de som inte hör till ett projekt.
@@ -23,6 +28,12 @@ export default function HomePage() {
         if (error) setError(errorMessage(error))
         else setLists(data as List[])
       })
+
+    // Aktiva projekt (inte arkiverade), med sina listor för att räkna saker.
+    fetchProjects(false).then(({ data, error }) => {
+      if (error) setError(errorMessage(error))
+      else setProjects(data as ProjectWithCounts[])
+    })
   }, [])
 
   return (
@@ -55,8 +66,29 @@ export default function HomePage() {
       </section>
 
       <section className="section">
-        <h2>Projekt</h2>
-        <p className="placeholder">Projekt kommer i ett senare steg.</p>
+        <div className="section-header">
+          <h2>Projekt</h2>
+          {!showProjectForm && (
+            <button
+              type="button"
+              className="button button-small button-project"
+              onClick={() => setShowProjectForm(true)}
+            >
+              + Nytt projekt
+            </button>
+          )}
+        </div>
+
+        {showProjectForm && <NewProjectForm onCancel={() => setShowProjectForm(false)} />}
+        {projects?.length === 0 && !showProjectForm && (
+          <p className="placeholder">Inga projekt just nu. Ett projekt har både en inköpslista och en att göra-lista.</p>
+        )}
+
+        <div className="card-grid">
+          {projects?.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </div>
       </section>
     </>
   )

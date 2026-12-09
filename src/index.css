@@ -565,3 +565,138 @@ button.header-link {
     transition: none !important;
   }
 }
+
+/* Projekt */
+.button-project {
+  background: var(--color-project);
+}
+
+.tag-project {
+  color: var(--color-project);
+}
+
+.card-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.count {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: var(--color-surface);
+}
+
+.count-shopping {
+  color: var(--color-shopping);
+}
+
+.count-todo {
+  color: var(--color-todo);
+}
+
+.project-list {
+  margin-bottom: 24px;
+}
+
+.project-list-title {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+.complete-button {
+  width: 100%;
+  min-height: 56px;
+}
+
+.message-done {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+  background: var(--color-project-light);
+  color: var(--color-text);
+}
+
+.small {
+  font-size: 0.9rem;
+}
+
+/* Arkiv */
+.archive-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.archive-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 8px 16px;
+  border-radius: var(--radius);
+  border-left: 8px solid var(--color-project);
+  background: var(--color-project-light);
+}
+
+.archive-link {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* Fest när ett projekt blir klart */
+.celebration {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overflow: hidden;
+  background: rgb(255 250 243 / 0.85);
+}
+
+.celebration-card {
+  max-width: 340px;
+  padding: 24px;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 0.15);
+  text-align: center;
+  animation: pop 0.4s ease;
+}
+
+.celebration-card h2 {
+  margin: 8px 0;
+}
+
+.celebration-emoji {
+  font-size: 3.5rem;
+}
+
+.confetti {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 16px;
+  border-radius: 2px;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+  }
+}
