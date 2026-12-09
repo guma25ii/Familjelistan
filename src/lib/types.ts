@@ -44,3 +44,17 @@ export type Item = {
   is_done: boolean
   created_at: string
 }
+
+export type Project = {
+  id: string
+  household_id: string
+  name: string
+  completed_at: string | null // null = aktivt, annars när det blev klart
+  created_at: string
+}
+
+// Ett projekt hämtat tillsammans med sina listor och sakernas status,
+// så att vi kan räkna hur mycket som är kvar.
+export type ProjectWithCounts = Project & {
+  lists: { type: ListType; items: { is_done: boolean }[] }[]
+}
