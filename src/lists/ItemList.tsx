@@ -3,6 +3,7 @@ import { errorMessage } from '../lib/errors'
 import { supabase } from '../lib/supabase'
 import type { Item, List } from '../lib/types'
 import { useRealtime } from '../lib/useRealtime'
+import Progress from './Progress'
 
 // Sakerna i en lista. Används både för vanliga listor och för projektens listor,
 // därför får komponenten hela listan som prop i stället för att hämta den själv.
@@ -95,6 +96,13 @@ export default function ItemList({ list }: { list: List }) {
 
   return (
     <div className={`item-list item-list-${list.type}`}>
+      {(items ?? []).length > 0 && (
+        <div className="item-list-progress">
+          {list.type === 'shopping' ? 'Handlat' : 'Klart'}
+          <Progress done={done.length} total={done.length + open.length} />
+        </div>
+      )}
+
       <form className="add-item" onSubmit={addItem}>
         <input
           value={text}

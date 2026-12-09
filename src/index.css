@@ -974,3 +974,58 @@ button.header-link {
   background: #f3f1ec;
   color: var(--color-text);
 }
+
+/* Räknare "12/14" med stapel */
+.progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.progress-text {
+  font-weight: 900;
+  font-variant-numeric: tabular-nums; /* siffrorna hoppar inte när de ändras */
+}
+
+.progress-bar {
+  width: 80px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.08);
+  overflow: hidden;
+}
+
+.progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent, currentColor);
+  transition: width 0.3s ease;
+}
+
+.card-shopping {
+  --accent: var(--color-shopping);
+}
+
+.card-todo {
+  --accent: var(--color-todo);
+}
+
+.item-list-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.item-list-progress .progress {
+  margin-top: 0;
+  color: var(--color-text);
+}
+
+.item-list-progress .progress-bar {
+  width: 120px;
+}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import NewListForm from '../lists/NewListForm'
+import Progress from '../lists/Progress'
 import NewProjectForm from '../projects/NewProjectForm'
 import ProjectCard from '../projects/ProjectCard'
 import { fetchProjects } from '../projects/projectQueries'
@@ -10,9 +11,12 @@ import { listIcon, listTypeLabel, type List, type ProjectWithCounts } from '../l
 import { useHousehold } from '../household/HouseholdContext'
 import { useRealtime } from '../lib/useRealtime'
 
+// En lista med sakernas status, för att kunna räkna t.ex. "12/14".
+type ListWithItems = List & { items: { is_done: boolean }[] }
+
 // Startsidan: vanliga listor och projekt som två sektioner med kort.
 export default function HomePage() {
-  const [lists, setLists] = useState<List[] | null>(null) // null = laddar
+  const [lists, setLists] = useState<ListWithItems[] | null>(null) // null = laddar
   const [error, setError] = useState<string | null>(null)
   const [showForm, setShowForm] = useState(false)
   const [projects, setProjects] = useState<ProjectWithCounts[] | null>(null)
@@ -24,14 +28,15 @@ export default function HomePage() {
   function load() {
     // Bara vanliga listor, alltså de som inte hör till ett projekt.
     // RLS ser till att vi bara får vårt eget hushålls listor.
+    // items(is_done) följer med så att korten kan visa t.ex. "12/14".
     supabase
       .from('lists')
-      .select('*')
+      .select('*, items(is_done)')
       .is('project_id', null)
       .order('created_at')
       .then(({ data, error }) => {
         if (error) setError(errorMessage(error))
-        else setLists(data as List[])
+        else setLists(data as ListWithItems[])
       })
 
     // Aktiva projekt (inte arkiverade), med sina listor för att räkna saker.
@@ -80,6 +85,7 @@ export default function HomePage() {
                 {list.owner_id && <span className="private-badge">🔒 Privat</span>}
               </span>
               <span className="card-title">{list.name}</span>
+              <Progress done={list.items.filter((i) => i.is_done).length} total={list.items.length} />
             </Link>
           ))}
         </div>
