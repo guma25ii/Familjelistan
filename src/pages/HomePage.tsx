@@ -75,7 +75,10 @@ export default function HomePage() {
               <span className="card-icon" aria-hidden="true">
                 {listTypeIcon[list.type]}
               </span>
-              <span className="card-label">{listTypeLabel[list.type]}</span>
+              <span className="card-label">
+                {listTypeLabel[list.type]}
+                {list.owner_id && <span className="private-badge">🔒 Privat</span>}
+              </span>
               <span className="card-title">{list.name}</span>
             </Link>
           ))}

@@ -874,3 +874,50 @@ button.header-link {
   position: relative;
   z-index: 1;
 }
+
+/* Privata listor */
+.private-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #f3f1ec;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.private-toggle input {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  accent-color: var(--color-primary);
+}
+
+.private-toggle small {
+  display: block;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.private-badge {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.message-private {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 16px;
+  background: #f3f1ec;
+  color: var(--color-text);
+}

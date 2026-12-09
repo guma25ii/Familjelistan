@@ -54,6 +54,22 @@ export default function ListPage() {
     }
   }
 
+  // Gör en privat lista synlig för alla. Går inte att ångra
+  // (databasen tillåter inte att en delad lista blir privat igen).
+  async function share() {
+    if (!window.confirm('Dela listan med hela hushållet? Den kan inte bli privat igen.')) return
+
+    const { data, error } = await supabase
+      .from('lists')
+      .update({ owner_id: null })
+      .eq('id', listId!)
+      .select()
+      .single()
+
+    if (error) setError(errorMessage(error))
+    else setList(data as List)
+  }
+
   async function deleteList() {
     if (!window.confirm(`Ta bort "${list!.name}"? Allt i listan försvinner.`)) return
 
@@ -106,6 +122,15 @@ export default function ListPage() {
       )}
 
       {error && <p className="message message-error">{error}</p>}
+
+      {list.owner_id && (
+        <div className="message message-private">
+          <span>🔒 Privat lista. Bara du kan se den.</span>
+          <button type="button" className="link-button" onClick={share}>
+            Dela med hushållet
+          </button>
+        </div>
+      )}
 
       <ItemList list={list} />
 

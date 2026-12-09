@@ -25,6 +25,7 @@ export type List = {
   id: string
   household_id: string
   project_id: string | null // null = vanlig lista, annars en lista i ett projekt
+  owner_id: string | null // null = delad med hushållet, annars privat för den personen
   name: string
   type: ListType
   created_at: string
