@@ -26,7 +26,11 @@ export default function SeasonDecor({ theme }: { theme: Theme }) {
       </div>
 
       <div className="flyer" aria-hidden="true">
-        {theme.flyer}
+        {theme.flyer.map((part, i) => (
+          <span key={i} className={part.flip ? 'flyer-item flip' : 'flyer-item'}>
+            {part.emoji}
+          </span>
+        ))}
       </div>
 
       {theme.corner && (

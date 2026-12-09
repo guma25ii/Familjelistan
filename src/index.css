@@ -1249,10 +1249,11 @@ button.header-link {
   }
 }
 
-/* Häxan och släden flyger "baklänges" om emojin pekar åt vänster */
-[data-theme='jul'] .flyer,
-[data-theme='host'] .flyer,
-[data-theme='vinter'] .flyer {
+.flyer-item {
+  display: inline-block;
+}
+
+.flyer-item.flip {
   scale: -1 1;
 }
 
