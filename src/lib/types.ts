@@ -18,3 +18,20 @@ export type HouseholdMember = {
   status: MemberStatus
   created_at: string
 }
+
+export type ListType = 'shopping' | 'todo'
+
+export type List = {
+  id: string
+  household_id: string
+  project_id: string | null // null = vanlig lista, annars en lista i ett projekt
+  name: string
+  type: ListType
+  created_at: string
+}
+
+// Svenska etiketter för listtyperna, samlade på ett ställe.
+export const listTypeLabel: Record<ListType, string> = {
+  shopping: 'Inköpslista',
+  todo: 'Att göra',
+}
