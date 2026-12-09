@@ -21,3 +21,10 @@ npm run dev
 - `npm run dev` startar utvecklingsservern
 - `npm run build` typkontrollerar och bygger för produktion
 - `npm run lint` kör lintern
+
+## Databas
+
+SQL-filerna ligger i `supabase/`:
+
+- `migrations/` innehåller tabeller, Row Level Security och databasfunktioner. Kör filerna i nummerordning i Supabase (SQL Editor).
+- `tests/rls_test.sql` kontrollerar att ingen utanför hushållet kan se eller ändra data. Alla rader ska visa `OK`.
