@@ -1,7 +1,7 @@
 import { Link, Outlet } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
-import { isChristmas } from '../lib/season'
-import Snow from './Snow'
+import { theme } from '../lib/season'
+import SeasonParticles from './SeasonParticles'
 
 // Gemensam ram för alla inloggade sidor: sidhuvud överst,
 // och <Outlet /> visar den sida som matchar URL:en.
@@ -11,12 +11,12 @@ export default function Layout() {
 
   return (
     <div className="app">
-      {isChristmas && <Snow />}
+      <SeasonParticles />
 
       <header className="app-header">
         <Link to="/" className="app-title">
           <span className="app-logo" aria-hidden="true">
-            {isChristmas ? '🎄' : '📝'}
+            {theme.logo}
           </span>
           Familjelistan
         </Link>
@@ -31,9 +31,9 @@ export default function Layout() {
           </Link>
         </nav>
       </header>
-      {isChristmas && <div className="garland" aria-hidden="true" />}
+      {theme.name === 'jul' && <div className="garland" aria-hidden="true" />}
 
-      {name && <p className="greeting">{isChristmas ? `God jul, ${name}! 🎅` : `Hej ${name}! 👋`}</p>}
+      {name && <p className="greeting">{theme.greeting(name)}</p>}
 
       <main className="app-main">
         <Outlet />

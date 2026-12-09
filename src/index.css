@@ -763,12 +763,12 @@ button.header-link {
   width: 10px;
   height: 16px;
   border-radius: 2px;
-  animation-name: fall;
+  animation-name: confetti-fall;
   animation-timing-function: linear;
   animation-fill-mode: forwards;
 }
 
-@keyframes fall {
+@keyframes confetti-fall {
   to {
     transform: translateY(110vh) rotate(720deg);
   }
@@ -788,21 +788,40 @@ button.header-link {
 }
 
 /* =====================================================================
-   Jultema: aktivt när <html data-theme="jul">, alltså i december.
-   Listornas färger behålls så att man fortfarande hittar rätt.
+   Årstidsteman: <html data-theme="..."> sätts i main.tsx.
+   Listornas färger behålls alltid så att man hittar rätt.
    ===================================================================== */
 [data-theme='jul'] {
   --color-primary: #c0262d;
   --color-bg: #fdf6ee;
-  background-image:
-    radial-gradient(rgb(192 38 45 / 0.08) 1.5px, transparent 1.5px);
+  background-image: radial-gradient(rgb(192 38 45 / 0.08) 1.5px, transparent 1.5px);
 }
 
-[data-theme='jul'] .app-header {
-  position: relative;
+[data-theme='vinter'] {
+  --color-primary: #2456c9;
+  --color-bg: #f2f7fd;
+  background-image: radial-gradient(rgb(36 86 201 / 0.08) 1.5px, transparent 1.5px);
 }
 
-/* Rad med julgransbelysning under sidhuvudet */
+[data-theme='var'] {
+  --color-primary: #c2306e;
+  --color-bg: #fdf6f8;
+  background-image: radial-gradient(rgb(194 48 110 / 0.08) 1.5px, transparent 1.5px);
+}
+
+[data-theme='sommar'] {
+  --color-primary: #00739a;
+  --color-bg: #fffbea;
+  background-image: radial-gradient(rgb(0 115 154 / 0.08) 1.5px, transparent 1.5px);
+}
+
+[data-theme='host'] {
+  --color-primary: #b54708;
+  --color-bg: #fbf4ec;
+  background-image: radial-gradient(rgb(181 71 8 / 0.08) 1.5px, transparent 1.5px);
+}
+
+/* Rad med julgransbelysning under sidhuvudet (bara jul) */
 .garland {
   height: 18px;
   margin: -4px -16px 8px;
@@ -820,9 +839,9 @@ button.header-link {
   }
 }
 
-/* Tomteluva på loggan */
-[data-theme='jul'] .app-logo,
-[data-theme='jul'] .login-logo {
+/* Tomteluva på loggan (bara jul) */
+.app-logo,
+.login-logo {
   position: relative;
 }
 
@@ -840,12 +859,8 @@ button.header-link {
   transform: rotate(20deg);
 }
 
-[data-theme='jul'] .card-icon {
-  box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgb(192 38 45 / 0.25);
-}
-
-/* Snöfall */
-.snow {
+/* Årstidens pynt i bakgrunden */
+.particles {
   position: fixed;
   inset: 0;
   z-index: 0;
@@ -853,71 +868,37 @@ button.header-link {
   pointer-events: none;
 }
 
-.flake {
+.particle {
   position: absolute;
-  top: -30px;
-  color: #b9d4ee;
-  animation: snowfall linear infinite;
+  top: -40px;
+  color: #b9d4ee; /* färgen på snöflingorna; emojis har egna färger */
+  opacity: 0.6;
+  animation: fall linear infinite;
 }
 
-@keyframes snowfall {
+.particles.rising .particle {
+  top: auto;
+  bottom: -40px;
+  animation-name: rise;
+}
+
+@keyframes fall {
   to {
     transform: translateY(110vh) translateX(30px) rotate(180deg);
   }
 }
 
-/* Innehållet ska ligga ovanpå snön */
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) translateX(-20px);
+  }
+}
+
+/* Innehållet ska ligga ovanpå pyntet */
 .app-header,
 .garland,
 .greeting,
 .app-main {
   position: relative;
   z-index: 1;
-}
-
-/* Privata listor */
-.private-toggle {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 12px;
-  border-radius: 12px;
-  background: #f3f1ec;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.private-toggle input {
-  flex-shrink: 0;
-  width: 24px;
-  height: 24px;
-  margin-top: 2px;
-  accent-color: var(--color-primary);
-}
-
-.private-toggle small {
-  display: block;
-  font-weight: 400;
-  color: var(--color-text-muted);
-}
-
-.private-badge {
-  margin-left: 8px;
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: var(--color-surface);
-  color: var(--color-text);
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.message-private {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
-  margin-bottom: 16px;
-  background: #f3f1ec;
-  color: var(--color-text);
 }
